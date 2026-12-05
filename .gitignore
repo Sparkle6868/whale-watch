@@ -1,6 +1,7 @@
 .env
 *.env
 state.json
+events.db
 run.log
 __pycache__/
 .venv/
