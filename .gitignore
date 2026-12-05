@@ -1,0 +1,6 @@
+.env
+*.env
+state.json
+run.log
+__pycache__/
+.venv/

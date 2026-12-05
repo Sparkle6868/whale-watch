@@ -1,0 +1,17 @@
+[Unit]
+Description=BTC whale on-chain transfer monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/whale-watch
+ExecStart=/home/ubuntu/whale-watch/.venv/bin/python /home/ubuntu/whale-watch/whale_watch.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/ubuntu/whale-watch/run.log
+StandardError=append:/home/ubuntu/whale-watch/run.log
+
+[Install]
+WantedBy=multi-user.target
