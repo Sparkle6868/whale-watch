@@ -72,7 +72,10 @@ git-ignored.
 { "exchanges": { "bc1q...": "Binance", "1A1z...": "Coinbase" } }
 ```
 
-The shipped file contains **137,371 addresses across 34 exchanges**,
+The shipped dataset contains **137,371 addresses across 34 exchanges**
+(split across `labels.json` + `labels-2.json` shards — the loader merges
+all `labels*.json` files transparently; the split exists only because the
+expanded file exceeds the GitHub connector's single-push size limit),
 built Dec 2026 from [WalletExplorer](https://www.walletexplorer.com)
 wallet clusters filtered to significant addresses (balance ≥ 0.5 BTC or
 ≥ 50 incoming txs): Luno (38,629), Bittrex (18,657), Poloniex (16,247),

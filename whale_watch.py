@@ -111,19 +111,30 @@ def log(msg):
 # --------------------------------------------------------------------------
 
 def load_labels():
-    """labels.json format: {"exchanges": {"<address>": "<ExchangeName>", ...}}"""
-    try:
-        with open(LABELS_PATH) as f:
-            data = json.load(f)
-        labels = data.get("exchanges", {})
-        log(f"labels loaded: {len(labels)} exchange addresses")
-        return labels
-    except FileNotFoundError:
-        log("labels.json not found - exchange-flow rules disabled")
-        return {}
-    except Exception as e:
-        log(f"labels load error: {e}")
-        return {}
+    """Label shards: labels.json plus any labels-*.json next to it, each
+    {"exchanges": {"<address>": "<ExchangeName>", ...}}. Merged in order;
+    the split exists only because the expanded dataset exceeds the
+    GitHub connector's single-push size limit."""
+    import glob
+    labels = {}
+    paths = [LABELS_PATH] + sorted(
+        p for p in glob.glob(os.path.join(BASE_DIR, "labels-*.json"))
+        if p != LABELS_PATH)
+    for path in paths:
+        try:
+            with open(path) as f:
+                data = json.load(f)
+            labels.update(data.get("exchanges", {}))
+        except FileNotFoundError:
+            continue
+        except Exception as e:
+            log(f"labels load error ({os.path.basename(path)}): {e}")
+    if labels:
+        log(f"labels loaded: {len(labels)} exchange addresses "
+            f"from {len(paths)} shard(s)")
+    else:
+        log("no label shards found - exchange-flow rules disabled")
+    return labels
 
 
 # --------------------------------------------------------------------------
